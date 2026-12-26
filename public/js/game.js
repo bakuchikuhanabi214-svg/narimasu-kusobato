@@ -12,7 +12,7 @@ class Game {
   constructor() { this.W = new World($('c')); this.P = new People(this.W); this.mode = 'load'; this.inp = { x: 0, y: 0, kx: 0, ky: 0, b: 0 }; this.shake = 0; this.slow = 1; this.dem = 0; this.frame = this.frame.bind(this); }
   async load() {
     let n = 0; const tick = () => { n++; const k = Math.min(1, n / 28); $('bar').style.transform = `scaleX(${k})`; $('pct').textContent = Math.round(k * 100) + '%'; };
-    await Promise.all([this.W.load(tick), this.P.load(tick)]);
+    this.W.ready = this.W.load(tick); await Promise.all([this.W.ready, this.P.load(tick)]);
     this.b = new Bird(this.W); this.pos = new V3(-30, 14, 95); this.vel = new V3(); this.yaw = Math.PI; this.pit = 0; this.roll = 0; this.spd = 9; this.crow = new Bird(this.W, true, 2.2); this.crow.root.visible = false; this.buildFx(); this.buildVeh(); this.buildRivals(); this.P.fill(this.W.lowMem() ? 120 : 210); this.P.spawn('police'); this.P.spawn('police'); this.P.spawn('chef'); this.P.spawn('genba'); this.input(); this.title(); this.last = performance.now(); requestAnimationFrame(this.frame);
   }
   // ---- 動く乗り物
