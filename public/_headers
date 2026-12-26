@@ -1,0 +1,6 @@
+/*.bin
+  Cache-Control: public, max-age=86400
+/*.webp
+  Cache-Control: public, max-age=86400
+/p/*
+  Cache-Control: public, max-age=86400
